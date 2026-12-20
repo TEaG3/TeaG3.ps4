@@ -3,6 +3,7 @@ name: Deploy TEaG3 Arabic Website
 on:
   push:
     branches:
+      - main
       - feature/teag3-arabic-web-portal
     paths:
       - "web/**"
@@ -22,13 +23,11 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: \${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout website
         uses: actions/checkout@v4
-        with:
-          ref: feature/teag3-arabic-web-portal
 
       - name: Validate website entry
         run: |
