@@ -100,7 +100,7 @@ Full steps are in the **[installation guide](INSTALLATION-GUIDE.md)**. In short:
 2. Copy `TEa.G3-PS5.exfat` into a folder named `homebrew` on an exFAT USB drive (or `/data/homebrew`).
 3. Plug it in. ShadowMount+ installs it. Open **TEa.G3** from the home screen.
 
-For PS4, a CI-built `TEa.G3-PS4.pkg` is available as a test artifact. It has passed automated package-metadata checks, but it is not yet a published release or verified on a real console.
+For PS4, `TEa.G3-PS4.pkg` is available in the matching `ps4-vX.Y.Z` release. It has passed automated package-metadata checks, but has not been verified on a real console. The PS5 release image is likewise not hardware-validated for this TEa.G3 build.
 
 > [!IMPORTANT]
 > The phone companion asks you to choose a PIN before it turns on. Pick one you don't use elsewhere, and
