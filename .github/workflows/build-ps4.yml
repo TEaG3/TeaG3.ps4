@@ -141,8 +141,8 @@ jobs:
           path: TEa.G3-PS4.pkg
           if-no-files-found: error
 
-      - name: Draft PS4 release
-        if: github.event_name == 'workflow_dispatch'
+      - name: Publish PS4 release
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -151,11 +151,12 @@ jobs:
           tag="ps4-v$version"
           draft=$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --jq ".[] | select(.tag_name == \"$tag\") | .draft")
           if [ -z "$draft" ]; then
-            gh release create "$tag" TEa.G3-PS4.pkg --draft --target "$GITHUB_SHA" \
+            gh release create "$tag" TEa.G3-PS4.pkg --target "$GITHUB_SHA" \
               --title "TEa.G3 PS4 $tag" --notes "PS4 build of $GITHUB_SHA."
           elif [ "$draft" = "true" ]; then
             gh release edit "$tag" --target "$GITHUB_SHA" --notes "PS4 build of $GITHUB_SHA."
             gh release upload "$tag" TEa.G3-PS4.pkg --clobber
+            gh release edit "$tag" --draft=false
           else
             echo "$tag is already published; raise the version in app/version.js" >&2
             exit 1

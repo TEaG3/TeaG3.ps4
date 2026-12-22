@@ -7,7 +7,7 @@
     "contentId": "IV0000-TEAG30001_00-TEAG3APP00000001"
   },
   "name": "TEa.G3",
-  "version": "01.005.007",
+  "version": "01.005.008",
   "render": {
     "width": 1920,
     "height": 1080
@@ -52,6 +52,6 @@
   ],
   "filesystemAccess": "console",
   "networking": true,
-  "userAgent": "TEa.G3/0.5.7 (PS5)",
+  "userAgent": "TEa.G3/0.5.8 (PS5)",
   "timeoutSeconds": 0
 }

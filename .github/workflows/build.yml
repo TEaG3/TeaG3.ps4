@@ -155,12 +155,12 @@ jobs:
             ps5-react/dist/PPSA99473.receipt.json
           if-no-files-found: error
 
-      - name: Draft release
+      - name: Publish release
         # Only people with write access see a draft, and the in-app update check
         # (PS5 update feed) never returns one, so a test build reaches nobody else.
         # The PS5 draft uses the ps5-v tag namespace; building again replaces its files
         # and moves it to this commit. A version already published is left alone.
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -173,11 +173,12 @@ jobs:
             --jq ".[] | select(.tag_name == \"$tag\") | .draft")
           case "$draft" in
             "")
-              gh release create "$tag" $assets --draft --target "$GITHUB_SHA" \
+              gh release create "$tag" $assets --target "$GITHUB_SHA" \
                 --title "TEa.G3 $tag" --notes "Test build of $GITHUB_SHA." ;;
             true)
               gh release edit "$tag" --target "$GITHUB_SHA" --notes "Test build of $GITHUB_SHA."
-              gh release upload "$tag" $assets --clobber ;;
+              gh release upload "$tag" $assets --clobber
+              gh release edit "$tag" --draft=false ;;
             *)
               echo "$tag is already published: raise the version in app/version.js" >&2
               exit 1 ;;
