@@ -160,7 +160,12 @@ jobs:
           else
             existing=$(gh release view "$tag" --json assets --jq '[.assets[] | select(.name == "TEa.G3-PS4.pkg" and .size > 0)] | length')
             test "$existing" = "1" || { echo "$tag is published but its verified PKG is missing" >&2; exit 1; }
-            echo "$tag is already published with its PKG; leaving the published asset unchanged."
+            published_sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)
+            if [ "$published_sha" != "$GITHUB_SHA" ]; then
+              echo "::error::$tag already points to $published_sha, not this build $GITHUB_SHA. Refusing to report this build as released; bump app/version.js and app/app.json for a new immutable release." >&2
+              exit 1
+            fi
+            echo "$tag already points to this exact build; leaving its verified PKG unchanged."
           fi
           gh release view "$tag" --json isDraft,tagName,assets \
             --jq '"\(.tagName) draft=\(.isDraft) " + ([.assets[] | "\(.name) \(.size)"] | join(", "))'

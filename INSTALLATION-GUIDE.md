@@ -2,7 +2,7 @@
 
 # TEa.G3 installation guide
 
-TEa.G3 0.5.7 · PS5 Title ID `PPSA99473` · PS4 Title ID `TEAG30001` · maintained by TEaG3
+TEa.G3 · PS5 Title ID `PPSA99473` · PS4 Title ID `TEAG30001` · maintained by TEaG3
 
 > [!WARNING]
 > **Download only what you own or have permission to access.** You are responsible for what you
