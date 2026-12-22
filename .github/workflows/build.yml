@@ -180,8 +180,10 @@ jobs:
               gh release upload "$tag" $assets --clobber
               gh release edit "$tag" --draft=false ;;
             *)
-              echo "$tag is already published: raise the version in app/version.js" >&2
-              exit 1 ;;
+              image=$(gh release view "$tag" --json assets --jq '[.assets[] | select(.name == "TEa.G3-PS5.exfat" and .size > 0)] | length')
+              update=$(gh release view "$tag" --json assets --jq '[.assets[] | select(.name == "update.zip" and .size > 0)] | length')
+              test "$image" = "1" && test "$update" = "1" || { echo "$tag is published but one or more verified PS5 assets are missing" >&2; exit 1; }
+              echo "$tag is already published with both PS5 assets; leaving the published assets unchanged." ;;
           esac
           gh release view "$tag" --json isDraft,tagName,assets \
             --jq '"\(.tagName) draft=\(.isDraft) " + ([.assets[] | "\(.name) \(.size)"] | join(", "))'

@@ -158,8 +158,9 @@ jobs:
             gh release upload "$tag" TEa.G3-PS4.pkg --clobber
             gh release edit "$tag" --draft=false
           else
-            echo "$tag is already published; raise the version in app/version.js" >&2
-            exit 1
+            existing=$(gh release view "$tag" --json assets --jq '[.assets[] | select(.name == "TEa.G3-PS4.pkg" and .size > 0)] | length')
+            test "$existing" = "1" || { echo "$tag is published but its verified PKG is missing" >&2; exit 1; }
+            echo "$tag is already published with its PKG; leaving the published asset unchanged."
           fi
           gh release view "$tag" --json isDraft,tagName,assets \
             --jq '"\(.tagName) draft=\(.isDraft) " + ([.assets[] | "\(.name) \(.size)"] | join(", "))'
