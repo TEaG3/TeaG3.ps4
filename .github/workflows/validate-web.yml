@@ -45,8 +45,15 @@ jobs:
           assert "ps5-v" in html and "ps4-v" in html
           assert "TEa.G3-PS5.exfat" in html and "TEa.G3-PS4.pkg" in html
           assert "update.zip" in html
-          assert "releases/download/ps5-v0.5.7/TEa.G3-PS5.exfat" in html
-          assert "releases/download/ps4-v0.5.7/TEa.G3-PS4.pkg" in html
+          assert "releases/download/ps5-v0.5.8/TEa.G3-PS5.exfat" in html
+          assert "releases/download/ps4-v0.5.8/TEa.G3-PS4.pkg" in html
+          assert 'id="ps4-release-status"' in html
+          assert 'data-release-platform="ps5" data-release-asset="TEa.G3-PS5.exfat"' in html
+          assert 'data-release-platform="ps5" data-release-asset="update.zip"' in html
+          assert 'data-release-platform="ps4" data-release-asset="TEa.G3-PS4.pkg"' in html
+          assert "function versionParts(tag, prefix)" in html
+          assert "asset.state === \"uploaded\" && Number(asset.size) > 0" in html
+          assert "لا يوجد إصدار " in html
           assert "تعذر التحقق من الإصدارات العامة الآن" in html
 
           class PageCheck(HTMLParser):
